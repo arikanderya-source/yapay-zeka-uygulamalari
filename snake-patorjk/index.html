@@ -26,6 +26,8 @@
   <link rel="stylesheet" type="text/css" href="css/dos-snake.css" />
   <link rel="stylesheet" id="style" type="text/css" href="css/main-snake.css" />
   <link rel="shortcut icon" href="css/images/favicon.png" />
+  <!-- [hareket-kaydi] SQL hareket paneli -->
+  <link rel="stylesheet" type="text/css" href="css/hareket-kaydi.css" />
   <style>
     body {
       touch-action: manipulation; /* no double-tap zoom during play */
@@ -165,7 +167,22 @@
     <button data-key="40" style="grid-area: 3 / 2" aria-label="Down">&#9660;</button>
   </div>
 
+  <!-- [hareket-kaydi] Oyunun altındaki SQL hareket paneli -->
+  <section id="hk-panel">
+    <h2>Hareketlerim <span class="hk-etiket">SQL veritabanından</span></h2>
+    <p id="hk-ozet">Oyun bitince hareketlerin burada listelenir.</p>
+    <div class="hk-tablo">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Yön</th><th>Kaynak</th><th>Konum</th><th>Uzunluk</th><th>Saat</th></tr>
+        </thead>
+        <tbody id="hk-satirlar"></tbody>
+      </table>
+    </div>
+  </section>
+
   <script type="text/javascript" src="js/snake.js"></script>
+  <script type="text/javascript" src="js/hareket-kaydi.js"></script>
   <script type="text/javascript" src="js/init.js"></script>
   <script type="text/javascript">
     const themeSelect = document.getElementById('select');
