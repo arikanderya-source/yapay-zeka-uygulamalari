@@ -4,7 +4,15 @@
     {
       "label": "Oyunu Çalıştır",
       "type": "shell",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\sunucu.ps1\"",
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\sunucu.ps1\""
+      },
+      "linux": {
+        "command": "python3 \"${workspaceFolder}/sunucu.py\""
+      },
+      "osx": {
+        "command": "python3 \"${workspaceFolder}/sunucu.py\""
+      },
       "options": { "cwd": "${workspaceFolder}" },
       "isBackground": true,
       "problemMatcher": [],
