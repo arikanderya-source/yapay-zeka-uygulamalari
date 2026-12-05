@@ -354,6 +354,11 @@ SNAKE.Snake =
           preMove = direction;
         }
         if (Math.abs(direction - lastMove) !== 2 || isFirstGameMove) {
+          // [hareket-kaydi] Kabul edilen her yeni yonu kayit modulune bildir (js/hareket-kaydi.js)
+          if (direction >= 0 && (isFirstGameMove || direction !== currentDirection) &&
+              typeof SNAKE.onHareket === "function") {
+            SNAKE.onHareket(direction, me.snakeHead.col, me.snakeHead.row, me.snakeLength);
+          }
           // Prevent snake from turning 180 degrees
           currentDirection = direction;
           isFirstGameMove = false;
