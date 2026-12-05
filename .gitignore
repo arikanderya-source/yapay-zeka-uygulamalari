@@ -1,0 +1,4 @@
+# Yerel SQLite veritabanı (Codespaces) - repoya eklenmez
+oyun.db
+oyun.db-journal
+__pycache__/

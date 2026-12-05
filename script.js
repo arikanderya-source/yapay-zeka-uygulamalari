@@ -102,7 +102,8 @@ function hareketleriGoster(veri) {
 
 function sqlHatasiGoster() {
   satirlarEl.innerHTML = "";
-  ozetEl.textContent = "SQL Server'a ulaşılamadı. Sunucuyu VS Code'da Ctrl+Shift+B ile başlatın.";
+  ozetEl.textContent = "SQL veritabanına ulaşılamadı. Sunucuyu VS Code'da Ctrl+Shift+B ile başlatın " +
+    "(Windows: sunucu.ps1, Codespaces/Linux: python3 sunucu.py).";
   ozetEl.classList.add("hata");
 }
 

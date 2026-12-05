@@ -20,7 +20,7 @@ Projeleri yapay zeka destekli geliştirme araçlarıyla birlikte, VS Code üzeri
 |---|---|
 | Arayüz | HTML, CSS, JavaScript (Canvas) |
 | Sunucu | PowerShell (`System.Net.HttpListener`), ek kurulum gerektirmez |
-| Veritabanı | Microsoft SQL Server 2022 Express (`OyunDB`) |
+| Veritabanı | Microsoft SQL Server 2022 Express (`OyunDB`) · Codespaces'te SQLite |
 | Geliştirme ortamı | VS Code |
 
 ### Dosyalar
@@ -30,7 +30,8 @@ Projeleri yapay zeka destekli geliştirme araçlarıyla birlikte, VS Code üzeri
 | `index.html` | Sayfa iskeleti |
 | `style.css` | Görünüm (koyu tema) |
 | `script.js` | Buton, yılan oyunu ve SQL'e kayıt / SQL'den okuma |
-| `sunucu.ps1` | Yerel web sunucusu + SQL API'si; veritabanını ve tabloları ilk açılışta kendisi oluşturur |
+| `sunucu.ps1` | Windows: yerel web sunucusu + SQL Server API'si; veritabanını ve tabloları ilk açılışta kendisi oluşturur |
+| `sunucu.py` | Codespaces / Linux: aynı API, SQLite veritabanı (ek kurulum yok) |
 | `.vscode/tasks.json` | VS Code'da `Ctrl+Shift+B` ile sunucuyu başlatan görev |
 
 ### Çalıştırma
@@ -44,6 +45,14 @@ Gereksinimler: Windows, SQL Server Express (`localhost\SQLEXPRESS`, Windows kiml
 İsterseniz VS Code içinde de açabilirsiniz: `Ctrl+Shift+P` → **Simple Browser: Show** → `http://localhost:5510`
 
 SQL Server yoksa oyun yine çalışır, yalnızca hareketler kaydedilmez.
+
+### GitHub Codespaces'te (bulutta) çalıştırma
+
+Codespaces Linux üzerinde çalışır. Orada `sunucu.ps1` yerine `sunucu.py` kullanılır: aynı API'yi sunar, veritabanı olarak Python'un içinde gelen **SQLite**'ı kullanır. Ek indirme veya kurulum gerekmez, veritabanı tek küçük bir dosyadır (`oyun.db`) ve repoya eklenmez (`.gitignore`). Böylece GitHub'ın depolama ve bant genişliği kotası harcanmaz.
+
+1. Repo sayfasında **Code → Codespaces → Create codespace** ile açın.
+2. Terminalde: `python3 sunucu.py` (veya `Ctrl+Shift+B`).
+3. **Ports** sekmesinde 5510 portunu tarayıcıda açın.
 
 ### Veritabanı
 
