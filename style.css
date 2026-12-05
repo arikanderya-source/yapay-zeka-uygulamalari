@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #1e2230;
+  color: #eef0f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+h1 { margin: 0; }
+h2 { margin: 0 0 12px; font-size: 18px; }
+.kart {
+  background: #2a2f42;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+button {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #43a047; }
+#mesaj { min-height: 24px; font-size: 18px; color: #ffd54f; }
+.bilgi { font-size: 14px; color: #b8bdd0; }
+.ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+canvas {
+  background: #11141c;
+  border: 2px solid #4caf50;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.etiket {
+  font-size: 11px;
+  font-weight: normal;
+  background: #3a4058;
+  color: #b8bdd0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.tablo-kutu { max-height: 260px; overflow-y: auto; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid #3a4058; }
+th { position: sticky; top: 0; background: #343a52; color: #b8bdd0; font-weight: 600; }
+td { font-variant-numeric: tabular-nums; }
+.hata { color: #ef9a9a; }
+.dokunmatik { margin-top: 10px; }
+.dokunmatik button { width: 52px; margin: 3px; padding: 8px; background: #3a4058; }

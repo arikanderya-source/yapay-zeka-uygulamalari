@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buton Mesajı ve Yılan Oyunu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Merhaba!</h1>
+
+  <section class="kart">
+    <h2>1) Buton ve Mesaj</h2>
+    <button id="mesajBtn">Bana Tıkla</button>
+    <p id="mesaj"></p>
+  </section>
+
+  <section class="kart">
+    <h2>2) Yılan Oyunu</h2>
+    <p class="bilgi">Ok tuşları veya W A S D ile oyna. Boşluk: başlat / duraklat.</p>
+    <div class="ust">
+      <span>Skor: <b id="skor">0</b></span>
+      <span>En yüksek: <b id="rekor">0</b></span>
+      <button id="baslatBtn">Başlat</button>
+    </div>
+    <canvas id="oyun" width="400" height="400"></canvas>
+    <div class="dokunmatik">
+      <button data-yon="yukari">▲</button>
+      <div>
+        <button data-yon="sol">◀</button>
+        <button data-yon="asagi">▼</button>
+        <button data-yon="sag">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kart" id="hareketPaneli">
+    <h2>3) Hareketlerim <span class="etiket">SQL Server'dan</span></h2>
+    <p id="hareketOzet" class="bilgi">Oyun bitince hareketlerin burada listelenir.</p>
+    <div class="tablo-kutu">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Yön</th><th>Kaynak</th><th>Konum</th><th>Skor</th><th>Saat</th></tr>
+        </thead>
+        <tbody id="hareketSatirlari"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
