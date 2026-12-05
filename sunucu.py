@@ -18,10 +18,19 @@ PORT = int(os.environ.get("PORT", "5510"))
 KOK = os.path.dirname(os.path.abspath(__file__))
 DB_YOLU = os.environ.get("OYUN_DB", os.path.join(KOK, "oyun.db"))
 
+# Bulut sunucuları UTC çalışır; saatler Türkiye saatiyle kaydedilsin.
+# Başka bir dilim için: OYUN_SAAT_DILIMI=Europe/Berlin python3 sunucu.py
+SAAT_DILIMI_ADI = os.environ.get("OYUN_SAAT_DILIMI", "Europe/Istanbul")
+try:
+    from zoneinfo import ZoneInfo
+    SAAT_DILIMI = ZoneInfo(SAAT_DILIMI_ADI)
+except Exception:  # noqa: BLE001  (saat dilimi verisi yoksa bilgisayarın yerel saati)
+    SAAT_DILIMI = None
+
 
 def simdi():
     """SQL Server'daki CONVERT(..., 121) biçimiyle aynı: 2026-12-05 15:49:02.105"""
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:23]
+    return datetime.now(SAAT_DILIMI).strftime("%Y-%m-%d %H:%M:%S.%f")[:23]
 
 
 def baglan():
@@ -158,6 +167,7 @@ class Isleyici(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     veritabani_hazirla()
     print(f"SQL (SQLite) hazir: {DB_YOLU}")
+    print(f"Saat: {simdi()[:19]} ({SAAT_DILIMI_ADI if SAAT_DILIMI else 'yerel saat'})")
     print(f"Sunucu calisiyor: http://localhost:{PORT}  (durdurmak icin Ctrl+C)")
     try:
         ThreadingHTTPServer(("0.0.0.0", PORT), Isleyici).serve_forever()
