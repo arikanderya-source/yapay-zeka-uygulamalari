@@ -1,0 +1,40 @@
+/* Hareket kaydı paneli (oyunun altında sabit) */
+#hk-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 190px;
+  z-index: 10000;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  background: #1e2230;
+  color: #eef0f5;
+  border-top: 2px solid #4caf50;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+}
+#hk-panel h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+#hk-panel .hk-etiket {
+  font-size: 11px;
+  font-weight: normal;
+  background: #3a4058;
+  color: #b8bdd0;
+  padding: 1px 8px;
+  border-radius: 10px;
+}
+#hk-ozet { margin: 0 0 6px; color: #b8bdd0; }
+#hk-ozet.hk-hata { color: #ef9a9a; }
+#hk-panel .hk-tablo { flex: 1; overflow-y: auto; }
+#hk-panel table { width: 100%; border-collapse: collapse; }
+#hk-panel th, #hk-panel td { padding: 3px 8px; border-bottom: 1px solid #3a4058; text-align: left; }
+#hk-panel th { position: sticky; top: 0; background: #2a2f42; color: #b8bdd0; }
+#hk-panel td { font-variant-numeric: tabular-nums; }
+
+/* Dokunmatik yön tuşları panelin üstünde kalsın */
+.snake-gamepad { bottom: calc(205px + env(safe-area-inset-bottom, 0px)) !important; }
