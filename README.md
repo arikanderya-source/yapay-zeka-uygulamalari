@@ -77,6 +77,16 @@ SELECT * FROM dbo.Hareketler ORDER BY OturumId, Sira;
 
 ---
 
+## Klasik Snake + hareket kaydı (`snake-patorjk/`)
+
+GitHub'da en çok fork alan JavaScript Snake projesi [patorjk/JavaScript-Snake](https://github.com/patorjk/JavaScript-Snake) (MIT) bu klasöre eklendi ve hareket kaydı yapısı içine entegre edildi. Depolama alanını korumak için projenin git geçmişi (~120 MB) alınmadı, yalnızca güncel oyun dosyaları (~0,5 MB) eklendi.
+
+- Oynamak için: sunucu çalışırken `http://localhost:5510/snake-patorjk/index.html` (ya da ana sayfadaki **Klasik Snake'i Aç** düğmesi)
+- Her yön değişikliği aynı SQL veritabanına yazılır; oyun bitince alttaki **Hareketlerim** panelinde SQL'den okunarak gösterilir.
+- Değişikliklerin listesi: `snake-patorjk/KAYNAK.md`
+
+---
+
 ## Sürümler
 
 - **v1:** Buton/mesaj, yılan oyunu, SQL Server'a hareket kaydı ve hareket paneli.
